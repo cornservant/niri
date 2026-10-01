@@ -2920,6 +2920,9 @@ impl State {
             Action::ForceSendFrameCallbacks => {
                 self.niri.force_send_frame_callbacks();
             }
+            Action::SetPointerLocation(niri_ipc::Point { x, y }) => {
+                unimplemented!();
+            }
             Action::TestAction => {
                 #[cfg(test)]
                 {
