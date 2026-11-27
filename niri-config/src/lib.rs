@@ -1998,6 +1998,7 @@ mod tests {
                     b: 0.0,
                     a: 1.0,
                 },
+                maximized_window_placement: ExpelFromColumn,
             },
             prefer_no_csd: true,
             cursor: Cursor {
@@ -2385,6 +2386,7 @@ mod tests {
                     geometry_corner_radius: None,
                     clip_to_geometry: None,
                     baba_is_float: None,
+                    float_above_fullscreen: None,
                     block_out_from: None,
                     variable_refresh_rate: Some(
                         FullscreenOnly,
@@ -2622,7 +2624,9 @@ mod tests {
                             ),
                         },
                         action: Press(
-                            MoveWindowToMonitorRight,
+                            MoveWindowToMonitorRight(
+                                true,
+                            ),
                         ),
                         repeat: true,
                         pass_through: None,
@@ -2643,6 +2647,7 @@ mod tests {
                         action: Press(
                             MoveWindowToMonitor(
                                 "eDP-1",
+                                true,
                             ),
                         ),
                         repeat: true,
@@ -2664,6 +2669,7 @@ mod tests {
                         action: Press(
                             MoveColumnToMonitor(
                                 "DP-1",
+                                true,
                             ),
                         ),
                         repeat: true,
@@ -2771,6 +2777,7 @@ mod tests {
                         action: Press(
                             FocusWorkspaceDown(
                                 false,
+                                Active,
                             ),
                         ),
                         repeat: true,
